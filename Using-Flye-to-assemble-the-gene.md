@@ -52,3 +52,13 @@ flye --nano-raw $nanopore_reads \
 
 
 ```
+
+```
+conda create -n gfatools bioconda::gfatools
+conda activate gfatools
+for GFA in *.p_ctg.gfa; do
+        OUT=$(echo $GFA | sed 's/.gfa/.fasta/')
+        gfatools gfa2fa $GFA > $OUT
+done
+```
+
