@@ -22,3 +22,33 @@ ln -s /lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_
 ```
 conda create -n flye bioconda::flye
 ```
+
+```
+#!/bin/bash
+#SBATCH -J flye
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=16
+#SBATCH -A ISAAC-UTK0318
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --mem=80G
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=mcaball1@utk.edu
+
+eval "$(conda shell.bash hook)"
+conda activate flye
+
+nanopore_reads=/lustre/isaac/proj/UTK0318/test3/raw_data/citrus/microcitrus_australasica_nanopore.4.fastq
+output_dir=/lustre/isaac/proj/UTK0318/test3/analysis/mcaball1/Flye
+
+echo "Nanopore Reads: $nanopore_reads"
+echo "Output Directory: $output_dir"
+
+flye --nano-raw $nanopore_reads \
+     --out-dir $output_dir \
+     --threads 16 \
+     >& flye_assembly.log
+
+
+```
